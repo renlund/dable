@@ -270,7 +270,9 @@ dpget <- function(param, verbose = FALSE, sub = TRUE){
 ##' @export
 dpget_all <- function(){
     z <- names(options())
-    options()[grep(pattern = "^dable\\.", x = z, value = TRUE)]
+    r <- options()[grep(pattern = "^dable\\.", x = z, value = TRUE)]
+    names(r) <- sub("^dable\\.", "", names(r))
+    r
 }
 
 ##' @rdname dable-parameters
