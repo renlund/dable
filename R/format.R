@@ -27,9 +27,14 @@ dafonumb <- function(x, ...){
     if(n == 0){
         character(0)
     } else {
-        r <- rep(NA_character_, n)
-        for(i in 1:n) r[i] <- dafonumb1(x[i], ...)
-        r
+        y <- type.convert(x, as.is = FALSE)
+        if(is.integer(y)){
+            as.character(y)
+        } else {
+            r <- rep(NA_character_, n)
+            for(i in 1:n) r[i] <- dafonumb1(x[i], ...)
+            r
+        }
     }
 }
 
