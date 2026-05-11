@@ -36,7 +36,7 @@ tryElseNA <- function(expr, ..., caller = NULL){
             gterm <- dots$.gtab.term
             if(is.null(term)) term <- "<?>"
             caller <- if(!is.null(caller)) paste0("[", caller,"] ") else NULL
-            s <- paste0(caller, "testing '", term, "' again '", gterm,
+            s <- paste0(caller, "testing '", term, "' against '", gterm,
                         "' is off; with warning:\n")
             message(s, w)
             suppressWarnings(expr)

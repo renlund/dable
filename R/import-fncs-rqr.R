@@ -24,7 +24,16 @@ properties <- function(x, nm = NULL, class = NULL, length = NULL,
             s <- sprintf("\n%s cannot be NULL", nm)
             if(is.null(x)) stop(s)
         }
+        if(!is.null(na.ok)){
+            if(!na.ok){
+                s <- sprintf("\n%s contains missing values", nm)
+                if(any(is.na(x))) stop(s)
+            }
+        }
         if(!is.null(class)){
+            if("integer" %in% class & is.numeric(x) & !all(is.na(x))){
+                x <- type.convert(x, as.is = TRUE)
+            }
             s <- sprintf("\n%s fails to be of class {%s}", nm,
                          paste0(class, collapse = ", "))
             if(!any(class(x) %in% class)) stop(s)
@@ -33,12 +42,6 @@ properties <- function(x, nm = NULL, class = NULL, length = NULL,
             s <- sprintf("\n%s fails to have length in {%s}", nm,
                          paste0(length, collapse = ", "))
             if(!length(x) %in% length) stop(s)
-        }
-        if(!is.null(na.ok)){
-            if(!na.ok){
-                s <- sprintf("\n%s contains missing values", nm)
-                if(any(is.na(x))) stop(s)
-            }
         }
     }
     invisible(TRUE)
