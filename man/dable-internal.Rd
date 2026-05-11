@@ -8,7 +8,7 @@
 \usage{
 di.dots(iinfo, strict = FALSE, ...)
 
-di.Variable(x, ...)
+di.Variable(x, lab.nchar = c(10000, 10000), ...)
 }
 \arguments{
 \item{iinfo}{character, the name of internal info accessible to functions}
@@ -19,6 +19,9 @@ non-empty string}
 \item{...}{arguments passed from within 'dable'}
 
 \item{x}{the input variable}
+
+\item{lab.nchar}{length 2 character vector; first for truncating the label
+and second to truncate the level (if applicable)}
 }
 \description{
 functions that work properly inside 'dable'

@@ -6,6 +6,7 @@
 \alias{dafonumb1}
 \alias{dafotext}
 \alias{dafotext1}
+\alias{ttrunc}
 \title{dable formatting functions}
 \usage{
 dafonumb(x, ...)
@@ -24,6 +25,8 @@ dafonumb1(
 dafotext(x, ...)
 
 dafotext1(x, output = dpget("output"), substitute = dpget("substitute"), ...)
+
+ttrunc(x, n = 10000, suffix = "*")
 }
 \arguments{
 \item{x}{input}
@@ -62,4 +65,6 @@ dafonumb1: format a single numeric/integer (helper function for dafonumb)
 dafotext: format a vector of strings
 
 dafotext1: format a single string (helper function for dafotext)
+
+ttrunc: truncate a string
 }

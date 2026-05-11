@@ -84,6 +84,10 @@ generally automatically identified by formatting functions)
 \item \emph{sep} how to separate the concatenation of variable name and its level
 (when applicable)
 \item \emph{output} the type of output; mainly used for formatting
+\item \emph{max.nchar} an integer for an upper limit on the number of characters
+formatted (in dafonumb)
+\item \emph{ttrunc.suffix} if text truncation happens, truncation can be indicated
+with the string given here
 \item \emph{indent} what string to use as indentation, default "\\t ". Note: flextable
 output will automatically substitute "\\t" for a format specific
 alternative. The formatting functions in this package will substitute "\\t"

@@ -61,6 +61,12 @@
 ##'
 ##' * *output* the type of output; mainly used for formatting
 ##'
+##' * *max.nchar* an integer for an upper limit on the number of characters
+##' formatted (in dafotext)
+##'
+##' * *ttrunc.suffix* if text truncation happens, truncation can be indicated
+##' with the string given here
+##'
 ##' * *indent* what string to use as indentation, default "\\t ". Note: flextable
 ##' output will automatically substitute "\\t" for a format specific
 ##' alternative. The formatting functions in this package will substitute "\\t"
@@ -112,6 +118,8 @@ dable_parameters <- list(
     dable.NAalias = "Missing",
     dable.sep = ": ",
     dable.output = "latex",
+    dable.max.nchar = 1e4,
+    dable.ttrunc.suffix = "*",
     dable.indent = "\t ",
     dable.percent = "%",     ## NOT IN USE (as of 2025-10)
     dable.date.format = "%y%m%d",
@@ -119,18 +127,22 @@ dable_parameters <- list(
         out = c("latex",
                 "latex",
                 "latex",
+                ## "latex",
                 "console"),
         pat = c("(.*)([^\\\\])(%)(.*)",
                 "\t",
                 "_",
+                ## ">=",
                 "\t"),
         rep = c("\\1\\2\\\\%\\4",
                 "\\quad ",
                 "\\_",
+                ## "$\\geq$",
                 "   "),
         fix = c(FALSE,
                 TRUE,
                 TRUE,
+                ## TRUE,
                 TRUE)
     ),
     ## default describers --------------------
@@ -332,6 +344,8 @@ dparam <- function(param, value = NULL){
         grey.first = dp_logic1_(value, p),
         output = dp_char1_(value, p),
         sep = dp_char1_(value, p),
+        max.nchar = dp_positive1_(value, p),
+        ttrunc.suffix = dp_char1_(value, p),
         indent = dp_indent(value),
         percent = dp_char1_(value, p),
         date.format = dp_char1_(value, p),

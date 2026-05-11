@@ -128,5 +128,23 @@ dafotext1 <- function(x, output = dpget("output"),
                       fixed = substitute$fix[i])
         }
     }
-    x
+    ttrunc(x,
+           n = dpget("max.nchar"),
+           suffix = dpget("ttrunc.suffix"))
+}
+
+##' @rdname dable-formatting
+##' @details ttrunc: truncate a string
+##' @export
+ttrunc <- function(x, n = 1e4, suffix = "*"){
+    if(length(x) == 0){
+        x
+    } else {
+        properties(suffix, class = "character", length = 1, na.ok = FALSE)
+        properties(n, class = c("integer"), length = 1, na.ok = FALSE)
+        N <- nchar(x)
+        ifelse(test = N > n,
+               yes = paste0(substr(x, start = 1, stop = n), suffix),
+               no = x)
+    }
 }

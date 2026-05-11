@@ -43,8 +43,13 @@ var_lev_combine <- function(v, l, sep = NULL, indent = NULL){
 ##' @rdname dable-internal
 ##' @details di.Variable: create a 'Variable' column
 ##' @param x the input variable
+##' @param lab.nchar length 2 character vector; first for truncating the label
+##'     and second to truncate the level (if applicable)
 ##' @export
-di.Variable <- function(x, ...){
+di.Variable <- function(x, lab.nchar = c(1e4, 1e4), ...){
+    properties(lab.nchar, class = c("integer", "numeric"),
+               length = 1:2, na.ok = FALSE)
+    if(length(lab.nchar) == 1) lab.nchar <- rep(lab.nchar, 2)
     lab <- di.dots("label", strict = TRUE, ...)
     type <- di.dots("type", strict = TRUE, ...)
     if(is.null(lab)){ ## can this happen?
@@ -59,12 +64,15 @@ di.Variable <- function(x, ...){
             x <- factor(x)
         }
     }
-    lev <- levels(x)
+    tlab <- ttrunc(lab, n = lab.nchar[1],
+                   suffix = dpget("ttrunc.suffix"))
+    lev <- ttrunc(levels(x), n = lab.nchar[2],
+                  suffix = dpget("ttrunc.suffix"))
     if(type %in% c("real", "lcat", "date", "surv")){
-        lab
+        tlab
     } else if(type %in% "catg"){
-        var_lev_combine(v = lab, l = lev)
+        var_lev_combine(v = tlab, l = lev)
     } else if(type %in% "bnry"){
-        var_lev_combine(v = lab, l = lev[2])
+        var_lev_combine(v = tlab, l = lev[2])
     } else stop("[di.Variable] out of options")
 }
