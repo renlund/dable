@@ -14,10 +14,7 @@
 ##'     and footnotes
 ##' @param insert.bottom character or logical; text to be placed under the
 ##'     table. If TRUE, attr2text will be used to create this text
-##' @importFrom flextable flextable set_table_properties merge_h
-##'     add_footer_lines footnote as_paragraph bg add_header_row
-##'     fp_border_default bold italic fontsize delete_rows border_remove
-##'     hline_bottom hline align
+##' @importFrom flextable flextable set_table_properties merge_h add_footer_lines footnote as_paragraph bg add_header_row fp_border_default bold italic fontsize delete_rows border_remove hline_bottom hline align
 NULL
 
 

@@ -85,7 +85,7 @@ generally automatically identified by formatting functions)
 (when applicable)
 \item \emph{output} the type of output; mainly used for formatting
 \item \emph{max.nchar} an integer for an upper limit on the number of characters
-formatted (in dafonumb)
+formatted (in dafotext)
 \item \emph{ttrunc.suffix} if text truncation happens, truncation can be indicated
 with the string given here
 \item \emph{indent} what string to use as indentation, default "\\t ". Note: flextable
