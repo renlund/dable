@@ -73,8 +73,8 @@ real.std <- function(x, g, weight = NULL, ...){
     y_i <- g == levels(g)[2]
     ( d.mean(x = x[x_i], weight = weight[x_i]) -
       d.mean(x = x[y_i], weight = weight[y_i]) ) /
-        sqrt( (d.sd(x = x[x_i], weight = weight[x_i])^2 +
-               d.sd(x = x[y_i], weight = weight[y_i])^2  ) / 2 )
+        sqrt( (d.sd(x = x[x_i], weight = weight[x_i], ...)^2 +
+               d.sd(x = x[y_i], weight = weight[y_i], ...)^2  ) / 2 )
 }
 attr(real.std, "label") <- .stddiff_abbr()
 

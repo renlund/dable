@@ -22,7 +22,7 @@ real.bl2 <- function(x, weight = NULL, ...){
     Q <- quartile(x, weight)
     value <- c(sprintf("%s (%s)",
                        dafonumb1(d.mean(x, weight), NAtext = "N/A"),
-                       dafonumb1(d.sd(x, weight), NAtext = "N/A")),
+                       dafonumb1(d.sd(x, weight, ...), NAtext = "N/A")),
                sprintf("%s (%s, %s)",
                        dafonumb1(Q$Q2, NAtext = "N/A"),
                        dafonumb1(Q$Q1, NAtext = "N/A"),

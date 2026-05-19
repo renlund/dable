@@ -88,6 +88,7 @@ attr(d.mode, "label") <- "Mode"
 ##' functions to describe real variables
 ##' @param x input vector
 ##' @param weight case weight
+##' @param sd.weight character; which type of standard deviation is sought?
 ##' @param probs probabilities
 ##' @param ... arguments passed
 ##' @importFrom stats weighted.mean
@@ -133,19 +134,27 @@ d.mean <- function(x, weight = NULL, ...){
 attr(d.mean, "label") <- "Mean"
 
 ##' @rdname desc-real
-##' @details d.sd: (weighted) standard deviation
+##' @details d.sd: (weighted) standard deviation. Note: unclear to me how what
+##'     is the most sensible definition.
 ##' @export
-d.sd <- function(x, weight = NULL, ...){
+d.sd <- function(x, weight = NULL, sd.weight = "compromise", ...){
+    match.arg(arg = sd.weight, choices = c("compromise", "case", "sample"))
     if(is.null(weight)){
         stats::sd(x, na.rm = TRUE)
     } else {
         y <- x[!is.na(x)]
         w <- weight[!is.na(x)]
-        M <- sum(w)
-        if(M == 1){
+        n <- length(x)
+        if(n < 2){
             NA_real_
         } else {
-            sqrt( sum( w * (y - d.mean(y, w))^2 ) / (M - 1) )
+            if(sd.weight == "case" & sum(w) == 1){
+                NA_real_
+            } else {
+                minus1 <- if(sd.weight == "case") -1 else 0
+                a <- if(sd.weight == "compromise") n / (n-1) else 1
+                sqrt( a * sum( w * (y - d.mean(y, w))^2 ) / (sum(w) + minus1) )
+            }
         }
     }
 }
@@ -156,7 +165,7 @@ attr(d.sd, "label") <- "SD"
 ##' @export
 mean_sd <- function(x, weight = NULL, ...){
     data.frame(Mean = d.mean(x, weight),
-               SD = d.sd(x, weight))
+               SD = d.sd(x, weight, ...))
 }
 
 ##' @rdname desc-real

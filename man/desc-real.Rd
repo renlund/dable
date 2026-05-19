@@ -20,7 +20,7 @@ min_max(x, ...)
 
 d.mean(x, weight = NULL, ...)
 
-d.sd(x, weight = NULL, ...)
+d.sd(x, weight = NULL, sd.weight = "compromise", ...)
 
 mean_sd(x, weight = NULL, ...)
 
@@ -34,6 +34,8 @@ quartile(x, weight = NULL, ...)
 \item{...}{arguments passed}
 
 \item{weight}{case weight}
+
+\item{sd.weight}{character; which type of standard deviation is sought?}
 
 \item{probs}{probabilities}
 }
@@ -49,7 +51,8 @@ min_max: minimum and maximum
 
 d.mean: (weighted) mean value
 
-d.sd: (weighted) standard deviation
+d.sd: (weighted) standard deviation. Note: unclear to me how what
+is the most sensible definition.
 
 mean_sd: (weighted) mean and standard deviation
 
