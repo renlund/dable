@@ -27,7 +27,7 @@ check_vtab <- function(vtab){
         lab_v <- vtab$label[is.na(vtab$term)]
         stab <- attr(vtab, "stab")
         if(is.null(stab)){
-            s <- paste0("Missing values in 'term' is only allowed in ",
+            s <- paste0("Missing values in 'term' is only allowed if ",
                         "additional information exists in 'stab' attribute.")
             stop(s)
         } else {
@@ -38,6 +38,11 @@ check_vtab <- function(vtab){
                 stop(s)
             }
         }
+    }
+    if(any(indx <- duplicated(vtab$term))){
+        s <- paste0("vtab contains duplicate entries (",
+                    paste0(vtab$term[indx], collapse = ", "),")")
+        stop(s)
     }
     vtab
 }

@@ -15,6 +15,10 @@
 dguide <- function(data, id = NULL, elim.set = NULL,
                    vtab = NULL, stab = NULL, ...){
     properties(data, class = "data.frame")
+    if(any(duplicated(names(data)))){
+        w <- paste0("data contains duplicate names, this might cause problems")
+        warning(w)
+    }
     id <- dparam("id", id)
     unit.id <- id.set <- NULL
     if(!is.null(id)){
