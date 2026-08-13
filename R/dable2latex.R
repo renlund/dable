@@ -466,7 +466,8 @@ get_grey <- function(grey = NULL, x = NULL, latex = TRUE){
             rep(color_vec, length.out = nrow(x))
         } else NULL
     } else if(is.character(grey) & length(grey) == 1){
-        grey_var <- x[[grey]]
+        ## grey_var <- x[[grey]]
+        grey_var <- type.convert(x[[grey]], as.is = TRUE)
         if(is.null(grey_var)){
             warning(paste0("string '", grey,
                            "' passed to 'grey' is not",

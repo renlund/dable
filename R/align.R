@@ -170,3 +170,13 @@ gmatch <- function(x, table, right = TRUE, nomatch = NA_integer_, ...){
         r
     }
 }
+
+
+if(FALSE){
+
+    template <- c("Foo", "Bar")
+    x <- c("Bar", "Foo A", "Foo B", "Foo", "Foo A")
+    align(x, template)
+    align(x, template, all = FALSE)
+
+}
