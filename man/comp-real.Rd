@@ -4,11 +4,14 @@
 \alias{comp-real}
 \alias{real.std}
 \alias{real.diff}
+\alias{real.diff_ci}
 \title{'real' comparers}
 \usage{
 real.std(x, g, weight = NULL, ...)
 
 real.diff(x, g, weight = NULL, ...)
+
+real.diff_ci(x, g, weight = NULL, ...)
 }
 \arguments{
 \item{x}{input vector}
@@ -25,4 +28,7 @@ functions to compare real variables
 real.std: (weighted) 'real' standardized difference
 
 real.diff: (weighted) difference in mean value
+
+real.diff_ci: (weighted) difference in mean value and
+confidence interval thereof
 }

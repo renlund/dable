@@ -91,6 +91,32 @@ real.diff <- function(x, g, weight = NULL, ...){
 }
 attr(real.diff, "label") <- .diff()
 
+##' @rdname comp-real
+##' @description real.diff_ci: (weighted) difference in mean value and
+##'     confidence interval thereof
+##' @export
+real.diff_ci <- function(x, g, weight = NULL, ...){
+    if(!is.factor(g)) g <- factor(g)
+    x_i <- g == levels(g)[1]
+    nx <- sum(x_i)
+    y_i <- g == levels(g)[2]
+    ny <- sum(y_i)
+    sx <- d.sd(x = x[x_i], weight = weight[x_i], ...)
+    sy <- d.sd(x = x[y_i], weight = weight[y_i], ...)
+    f <- ( (1/(nx-1))*(ny*sx^2/(ny*sx^2+nx*sy^2))^2 +
+           (1/(ny-1))*(nx*sy^2/(nx*sy^2+ny*sx^2))^2 )^(-1)
+    ## (sx^2/nx + sy^2/ny)^2 /
+    ##     ( sx^4 / (nx^2 * (nx-1)) + sy^4 / (ny^2 * (ny-1)) )
+    se <- sqrt( sx^2 / nx  + sy^2 / ny )
+    d <- d.mean(x = x[x_i], weight = weight[x_i]) -
+        d.mean(x = x[y_i], weight = weight[y_i])
+    sprintf("%s (%s - %s)",
+            dafonumb1(d),
+            dafonumb(d - qt(0.975, df = f) * se),
+            dafonumb(d + qt(0.975, df = f) * se))
+}
+attr(real.diff_ci, "label") <- "Mean (95% CI)"
+
 ## ##' @rdname comp-real
 ## ##' @description real.diff.bl: (weighted) difference in mean value (for baseline tables)
 ## ##' @export
