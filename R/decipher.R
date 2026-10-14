@@ -111,6 +111,6 @@ decipher <- function (x, key, flexible = TRUE, within = FALSE,
         u <- unique(R)
         ## a <- align(x = u, template = key)
         a <- do.call(what = align, args = c(list(x = u, template = key), dots))
-        factor(R, levels = u[a$order])
+        R <- factor(R, levels = u[a$order])
     } else R
 }
