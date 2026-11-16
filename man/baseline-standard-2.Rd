@@ -37,8 +37,7 @@ automatically equal to package default)}
 }
 \description{
 Description functions that work together
-}
-\details{
+
 stats.bl2: (weighted) various stats
 
 catg.bl2 / bnry.bl2: (weighted) count and percent

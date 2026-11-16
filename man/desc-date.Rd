@@ -18,7 +18,6 @@ date.min_max(x, date.format = dpget("date.format"), ...)
 }
 \description{
 functions to describe date variables
-}
-\details{
+
 date.min_max: minimum and maximum for dates
 }

@@ -41,8 +41,7 @@ quartile(x, weight = NULL, ...)
 }
 \description{
 functions to describe real variables
-}
-\details{
+
 d.min: minimum
 
 d.max: maximum

@@ -13,7 +13,7 @@
 NULL
 
 ##' @rdname baseline-standard-2
-##' @details stats.bl2: (weighted) various stats
+##' @description stats.bl2: (weighted) various stats
 ##' @export
 real.bl2 <- function(x, weight = NULL, ...){
     stat <- c("Mean (SD)",
@@ -44,7 +44,7 @@ real.bl2 <- function(x, weight = NULL, ...){
 attr(real.bl2, "meta") <- c("Variable")
 
 ##' @rdname baseline-standard-2
-##' @details catg.bl2 / bnry.bl2: (weighted) count and percent
+##' @description catg.bl2 / bnry.bl2: (weighted) count and percent
 ##' @export
 catg.bl2 <- function(x, weight = NULL, ...){
     r <- catg.count_prop(x = x, weight = weight, ...)
@@ -65,7 +65,7 @@ attr(catg.bl2, "meta") <- c("Variable")
 bnry.bl2 <- catg.bl2
 
 ##' @rdname baseline-standard-2
-##' @details lcat.bl2: unique values
+##' @description lcat.bl2: unique values
 ##' @export
 lcat.bl2 <- function(x, ...){
     N <- n.unique(x)
@@ -82,7 +82,7 @@ lcat.bl2 <- function(x, ...){
 attr(lcat.bl2, "meta") <- c("Variable")
 
 ##' @rdname baseline-standard-2
-##' @details date.bl2: min, max
+##' @description date.bl2: min, max
 ##' @export
 date.bl2 <- function(x, date.format = "%Y-%m-%d", ...){
     stat <- c("Min", "Max")
@@ -101,7 +101,7 @@ date.bl2 <- function(x, date.format = "%Y-%m-%d", ...){
 attr(date.bl2, "meta") <- c("Variable")
 
 ##' @rdname baseline-standard-2
-##' @details surv.bl2: Event, rate
+##' @description surv.bl2: Event, rate
 ##' @export
 surv.bl2 <- function(time, event, weight = NULL, time.unit = NULL, ...){
     r <- eventrate(time = time, event = event, weight = weight,

@@ -16,7 +16,6 @@ bnry.count_prop(x, weight = NULL, ...)
 }
 \description{
 functions to describe bnry variables
-}
-\details{
+
 bnry.count_prop: (weighted) count and proportion of non-reference
 }

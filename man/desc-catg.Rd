@@ -16,8 +16,7 @@ catg.count_prop(x, weight = NULL, ...)
 }
 \description{
 functions to describe catg variables
-}
-\details{
+
 catg.count_prop: (weighted) count and proportion of categorical
 levels
 }

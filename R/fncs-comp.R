@@ -406,7 +406,7 @@ attr(surv.diff, "label") <- .diff()
 ## attr(surv.diff.bl, "meta") <- "comp.info"
 
 ##' @rdname comp-surv
-##' @details rate_ratio: ratio of the (weighted) rates
+##' @description rate_ratio: ratio of the (weighted) rates
 ##' @export
 rate_ratio <- function(time, event, g, weight = NULL, ...){
     if(!is.factor(g)) g <- factor(g)
@@ -427,7 +427,7 @@ rate_ratio.bl <- function(time, event, g, weight = NULL, ...){
 attr(rate_ratio.bl, "meta") <- "comp.info"
 
 ##' @rdname comp-surv
-##' @details hazard_ratio: (weighted) hazard ratio
+##' @description hazard_ratio: (weighted) hazard ratio
 ##' @export
 hazard_ratio <- function(time, event, g, weight = NULL, ...){
     if(!is.factor(g)) g <- factor(g)
@@ -446,7 +446,7 @@ hazard_ratio.bl <- function(time, event, g, weight = NULL, ...){
 attr(hazard_ratio.bl, "meta") <- "comp.info"
 
 ##' @rdname comp-surv
-##' @details hr_ci:  (weighted) hazard ratio and confidence interval
+##' @description hr_ci:  (weighted) hazard ratio and confidence interval
 ##' @export
 hr_ci <- function(time, event, g, weight = NULL, ...){
     if(!is.factor(g)) g <- factor(g)

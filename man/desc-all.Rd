@@ -37,8 +37,7 @@ d.mode(x, weight = NULL, ...)
 }
 \description{
 functions to describe any variable
-}
-\details{
+
 d.label: variable label
 
 : d.dots: extract all info from dots

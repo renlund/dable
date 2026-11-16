@@ -11,7 +11,7 @@ empty <- function(...) NA
 NULL
 
 ##' @rdname desc-all
-##' @details d.label: variable label
+##' @description d.label: variable label
 ##' @export
 d.label <- function(x, ...){
     dots <- list(...)
@@ -22,7 +22,7 @@ attr(d.label, "label") <- "Variable"
 attr(d.label, "meta") <- "Variable"
 
 ##' @rdname desc-all
-##' @details: d.dots: extract all info from dots
+##' @description: d.dots: extract all info from dots
 ##' @export
 d.dots <- function(x, weight = NULL, ...){
     dots <- list(...)
@@ -34,7 +34,7 @@ d.dots <- function(x, weight = NULL, ...){
 attr(d.dots, "meta") <- c("dot", "what")
 
 ##' @rdname desc-all
-##' @details d.n: length of non-missing x or sum of weights (if given)
+##' @description d.n: length of non-missing x or sum of weights (if given)
 ##' @export
 d.n <- function(x, weight = NULL, ...){
     if(is.null(weight)) length(x[!is.na(x)]) else sum(weight[!is.na(x)])
@@ -42,7 +42,7 @@ d.n <- function(x, weight = NULL, ...){
 attr(d.n, "label") <- "N"
 
 ##' @rdname desc-all
-##' @details d.length: length of vector
+##' @description d.length: length of vector
 ##' @export
 d.length <- function(x, ...){
     length(x)
@@ -50,7 +50,7 @@ d.length <- function(x, ...){
 attr(d.length, "label") <- "Length"
 
 ##' @rdname desc-all
-##' @details d.sum: (weighted) sum of vector
+##' @description d.sum: (weighted) sum of vector
 ##' @export
 d.sum <- function(x, weight = NULL, ...){
     y <- if(is.null(weight)) x else x * weight
@@ -59,19 +59,19 @@ d.sum <- function(x, weight = NULL, ...){
 attr(d.sum, "label") <- "Sum"
 
 ##' @rdname desc-all
-##' @details n.unique: number of unique non-missing values in x
+##' @description n.unique: number of unique non-missing values in x
 ##' @export
 n.unique <- function(x, ...) length(unique(x[!is.na(x)]))
 attr(n.unique, "label") <- "Unique"
 
 ##' @rdname desc-all
-##' @details n.NA: number of missing values in x
+##' @description n.NA: number of missing values in x
 ##' @export
 n.NA <- function(x, ...) sum(is.na(x))
 attr(n.NA, "label") <- "Missing"
 
 ##' @rdname desc-all
-##' @details d.mode: (weighted) mode (most common value(s))
+##' @description d.mode: (weighted) mode (most common value(s))
 ##' @export
 d.mode <- function(x, weight = NULL, ...){
     if(is.null(weight)) weight <- rep(1L, length(x))
@@ -97,7 +97,7 @@ attr(d.mode, "label") <- "Mode"
 NULL
 
 ##' @rdname desc-real
-##' @details d.min: minimum
+##' @description d.min: minimum
 ##' @export
 d.min <- function(x, ...){
     if(all(is.na(x))) NA_real_ else min(x, na.rm = TRUE)
@@ -105,7 +105,7 @@ d.min <- function(x, ...){
 attr(d.min, "label") <- "Min"
 
 ##' @rdname desc-real
-##' @details d.max: maximum
+##' @description d.max: maximum
 ##' @export
 d.max <- function(x, ...){
     if(all(is.na(x))) NA_real_ else max(x, na.rm = TRUE)
@@ -113,7 +113,7 @@ d.max <- function(x, ...){
 attr(d.max, "label") <- "Max"
 
 ##' @rdname desc-real
-##' @details min_max: minimum and maximum
+##' @description min_max: minimum and maximum
 ##' @export
 min_max <- function(x, ...){
     data.frame(Min = d.min(x),
@@ -121,7 +121,7 @@ min_max <- function(x, ...){
 }
 
 ##' @rdname desc-real
-##' @details d.mean: (weighted) mean value
+##' @description d.mean: (weighted) mean value
 ##' @export
 d.mean <- function(x, weight = NULL, ...){
     ## browser()
@@ -134,7 +134,7 @@ d.mean <- function(x, weight = NULL, ...){
 attr(d.mean, "label") <- "Mean"
 
 ##' @rdname desc-real
-##' @details d.sd: (weighted) standard deviation. Note: unclear to me how what
+##' @description d.sd: (weighted) standard deviation. Note: unclear to me how what
 ##'     is the most sensible definition.
 ##' @export
 d.sd <- function(x, weight = NULL, sd.weight = "compromise", ...){
@@ -161,7 +161,7 @@ d.sd <- function(x, weight = NULL, sd.weight = "compromise", ...){
 attr(d.sd, "label") <- "SD"
 
 ##' @rdname desc-real
-##' @details mean_sd: (weighted) mean and standard deviation
+##' @description mean_sd: (weighted) mean and standard deviation
 ##' @export
 mean_sd <- function(x, weight = NULL, ...){
     data.frame(Mean = d.mean(x, weight),
@@ -169,7 +169,7 @@ mean_sd <- function(x, weight = NULL, ...){
 }
 
 ##' @rdname desc-real
-##' @details d.quantile: (weighted) quantiles (wrapper for Hmisc::wtd.quantile)
+##' @description d.quantile: (weighted) quantiles (wrapper for Hmisc::wtd.quantile)
 ##' @export
 d.quantile <- function(x, weight = NULL, probs = c(.25, .5, .75), ...){
     y <- Hmisc::wtd.quantile(x = x, weights = weight, probs = probs, ...)
@@ -183,7 +183,7 @@ d.quantile <- function(x, weight = NULL, probs = c(.25, .5, .75), ...){
 ## https://aakinshin.net/posts/weighted-quantiles/
 
 ##' @rdname desc-real
-##' @details quartile: (weighted) quartiles
+##' @description quartile: (weighted) quartiles
 ##' @export
 quartile <- function(x, weight = NULL, ...){
     r <- d.quantile(x = x, weight = weight, probs = c(.25, .5, .75))
@@ -204,7 +204,7 @@ quartile <- function(x, weight = NULL, ...){
 NULL
 
 ##' @rdname desc-bnry
-##' @details bnry.count_prop: (weighted) count and proportion of non-reference
+##' @description bnry.count_prop: (weighted) count and proportion of non-reference
 ##' @export
 bnry.count_prop <- function(x, weight = NULL, ...){
     l <- levels(as.factor(x))
@@ -239,7 +239,7 @@ attr(bnry.count_prop, "meta") <- c("Level")
 NULL
 
 ##' @rdname desc-catg
-##' @details catg.count_prop: (weighted) count and proportion of categorical
+##' @description catg.count_prop: (weighted) count and proportion of categorical
 ##'     levels
 ##' @export
 catg.count_prop <- function(x, weight = NULL, ...){
@@ -280,7 +280,7 @@ NULL
 NULL
 
 ##' @rdname desc-date
-##' @details date.min_max: minimum and maximum for dates
+##' @description date.min_max: minimum and maximum for dates
 ##' @export
 date.min_max <- function(x, date.format = dpget("date.format"), ...){
     data.frame(min = format(d.min(x), format = date.format),
@@ -300,7 +300,7 @@ date.min_max <- function(x, date.format = dpget("date.format"), ...){
 NULL
 
 ##' @rdname desc-surv
-##' @details eventrate: (weighted) time, events and rate thereof
+##' @description eventrate: (weighted) time, events and rate thereof
 ##' @param time.unit numeric; if provided 'time' will be divided by this number
 ##' @param km.tp numeric; if provided the KM estimated rate at this time point
 ##'     will be calculated

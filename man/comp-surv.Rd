@@ -46,16 +46,15 @@ surv.std: (weighted) standardized difference for 'surv'
 
 surv.diff: (weighted) rate difference for 'surv'
 
-rate_ratio.bl: ratio of the (weighted) rates (baseline)
-
-hazard_ratio.bl: (weighted) hazard ratio (baseline)
-
-hr_ci.bl: (weighted) hazard ratio and confidence interval (baseline)
-}
-\details{
 rate_ratio: ratio of the (weighted) rates
+
+rate_ratio.bl: ratio of the (weighted) rates (baseline)
 
 hazard_ratio: (weighted) hazard ratio
 
+hazard_ratio.bl: (weighted) hazard ratio (baseline)
+
 hr_ci:  (weighted) hazard ratio and confidence interval
+
+hr_ci.bl: (weighted) hazard ratio and confidence interval (baseline)
 }

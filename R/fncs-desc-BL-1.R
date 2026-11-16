@@ -74,7 +74,7 @@ changeNA <- function(x){
 }
 
 ##' @rdname baseline-standard
-##' @details real.bl0: (weighted) median and interquartile range
+##' @description real.bl0: (weighted) median and interquartile range
 ##' @export
 real.bl0 <- function(x, weight = NULL, ...){
     q <- quartile(x = x, weight = weight)
@@ -94,7 +94,7 @@ real.bl0 <- function(x, weight = NULL, ...){
 attr(real.bl0, "meta") <- c("Variable", "desc.info")
 
 ##' @rdname baseline-standard
-##' @details real.bl1: (weighted) mean and standard deviation
+##' @description real.bl1: (weighted) mean and standard deviation
 ##' @export
 real.bl1 <- function(x, weight = NULL, ...){
     r <- mean_sd(x = x, weight = weight, ...)
@@ -112,7 +112,7 @@ real.bl1 <- function(x, weight = NULL, ...){
 attr(real.bl1, "meta") <- c("desc.info", "Variable")
 
 ##' @rdname baseline-standard
-##' @details bnry.bl0/1: (weighted) count and percent of
+##' @description bnry.bl0/1: (weighted) count and percent of
 ##'     non-reference value as single string
 ##' @export
 bnry.bl0 <- function(x, weight = NULL, ...){
@@ -134,7 +134,7 @@ attr(bnry.bl0, "meta") <- c("Variable", "desc.info")
 bnry.bl1 <- bnry.bl0
 
 ##' @rdname baseline-standard
-##' @details catg.bl0/1: (weighted) count and proportion of
+##' @description catg.bl0/1: (weighted) count and proportion of
 ##'     categorical levels as single string
 ##' @export
 catg.bl0 <- function(x, weight = NULL, ...){
@@ -156,7 +156,7 @@ attr(catg.bl0, "meta") <- c("Variable", "desc.info")
 catg.bl1 <- catg.bl0
 
 ##' @rdname baseline-standard
-##' @details lcat.bl0/1: number of unique non-missing values in x
+##' @description lcat.bl0/1: number of unique non-missing values in x
 ##' @export
 lcat.bl0 <- function(x, ...){
     r <- n.unique(x)
@@ -171,7 +171,7 @@ attr(lcat.bl0, "meta") <- c("Variable", "desc.info")
 lcat.bl1 <- lcat.bl0
 
 ##' @rdname baseline-standard
-##' @details date.bl0/1: min/max
+##' @description date.bl0/1: min/max
 ##' @export
 date.bl0 <- function(x, date.format = dpget("date.format"), ...){
     properties(date.format, class = c("character"), length = 1,
@@ -194,7 +194,7 @@ attr(date.bl0, "meta") <- c("Variable", "desc.info")
 date.bl1 <- date.bl0
 
 ##' @rdname baseline-standard
-##' @details surv.bl0/1: events; rate
+##' @description surv.bl0/1: events; rate
 ##' @export
 surv.bl0 <- function(time, event, weight = NULL, time.unit = NULL, ...){
     r <- eventrate(time = time, event = event, weight = weight,

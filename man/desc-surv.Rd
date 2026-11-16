@@ -23,7 +23,6 @@ will be calculated}
 }
 \description{
 functions to describe surv variables
-}
-\details{
+
 eventrate: (weighted) time, events and rate thereof
 }
