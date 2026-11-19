@@ -160,7 +160,7 @@ dable_parameters <- list(
     dable.date.comp = "date.std",
     dable.surv.comp = "surv.std",
     ## default testers
-    dable.real.test = "param",
+    dable.real.test = "nonparam",
     dable.catg.test = "catg.chisq",
     dable.bnry.test = NULL,
     dable.lcat.test = "noTest",
@@ -181,7 +181,7 @@ dable_parameters <- list(
     dable.date.comp.bl = "date.std.bl",
     dable.surv.comp.bl = "surv.std.bl",
     ## default baseline tester
-    dable.real.test.bl = "param.bl",
+    dable.real.test.bl = "nonparam.bl",
     dable.catg.test.bl = "catg.chisq.bl",
     dable.bnry.test.bl = NULL,
     dable.lcat.test.bl = "noTest.bl",
