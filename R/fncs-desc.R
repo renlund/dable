@@ -295,30 +295,44 @@ date.min_max <- function(x, date.format = dpget("date.format"), ...){
 ##' @param time time component of time-to-event variable
 ##' @param event event component of time-to-event variable
 ##' @param weight case weight
+##' @param time.unit numeric; if provided 'time' will be divided by this number
+##' @param km.tp numeric; if provided the KM estimated rate at this time point
+##'     will be calculated
+##' @param km.perc logical; if TRUE give KM rates as percentages
 ##' @param ... arguments passed
 ##' @name desc-surv
 NULL
 
 ##' @rdname desc-surv
 ##' @description eventrate: (weighted) time, events and rate thereof
-##' @param time.unit numeric; if provided 'time' will be divided by this number
-##' @param km.tp numeric; if provided the KM estimated rate at this time point
-##'     will be calculated
 ##' @export
 eventrate <- function(time, event, weight = NULL, time.unit = NULL,
-                      km.tp = NULL, ...){
+                      km.tp = NULL, km.perc = FALSE, ...){
     if(!is.null(time.unit)) time <- time / time.unit
     r <- data.frame(Time = d.sum(time, weight = weight),
                     Events = d.sum(event, weight = weight))
     if(is.null(km.tp)){
         r$Rate <- with(r, expr = Events / Time)
     } else {
-        r$KM <- KMrate(time, event, weight, km.tp)
+        if(length(km.tp) == 1){
+            r$KM <- KMrate(time = time, event = event, weight = weight,
+                           km.tp = km.tp, km.perc = km.perc)
+        } else {
+            if(is.null(l <- names(km.tp))){
+                l <- sprintf("KM %.2f", km.tp)
+            }
+            for(i in seq_along(km.tp)){
+                r[[l[i]]] <- KMrate(time = time, event = event, weight = weight,
+                                    km.tp = km.tp[i], km.perc = km.perc)
+            }
+        }
     }
     r
 }
 
-KMrate <- function(time, event, weight = NULL, km.tp){
+KMrate <- function(time, event, weight = NULL, km.tp, km.perc = FALSE){
+    properties(km.perc, class = "logical", length = 1, na.ok = FALSE)
+    properties(km.tp, class = c("integer", "numeric"), length = 1, na.ok = FALSE )
     sf <- survival::survfit.formula(survival::Surv(time = time, event = event) ~ 1,
                                     weights = weight)
     d <- with(sf, data.frame(time = time, rate = 1-surv))
@@ -329,7 +343,7 @@ KMrate <- function(time, event, weight = NULL, km.tp){
         warning(w)
         NA_real_
     } else {
-        with(subset(d, time <= km.tp), max(rate))
+        with(subset(d, time <= km.tp), if(km.perc) 100 * max(rate) else max(rate))
     }
 }
 
@@ -340,5 +354,13 @@ if(FALSE){
     event = rbinom(n, 1, 0.3)
     weight = NULL
     km.tp = 1
+    KMrate(time, event, weight, km.tp)
+    km.tp = c(0.5, 1.1)
+    KMrate(time, event, weight, km.tp)
+    time.unit = NULL
+    eventrate(time, event, weight, time.unit, km.tp)
+    eventrate(time, event, weight, time.unit, setNames(km.tp, nm = c("Foo", "Bar")))
+    eventrate(time, event, weight, time.unit, km.perc = TRUE,
+              setNames(km.tp, nm = c("Foo", "Bar")))
 
 }
