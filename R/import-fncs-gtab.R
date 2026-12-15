@@ -1,6 +1,8 @@
 ##' group table (gtab) functions
 ##'
-##' @param term character; name of variable in data
+##' @param term character; name of a variable in data. Experimental: if a vector
+##'     of character names is given, we try to create the corresponding gtab for
+##'     all level combinations. If so, all arguments but 'data' is ignored.
 ##' @param data a data.frame
 ##' @param all logical; use all rows as one of the groups
 ##' @param all.first logical; put 'all' first
@@ -9,34 +11,116 @@
 ##' @name gtab-fncs
 NULL
 
+expand.levels <- function(x, data){
+    dots <- as.data.frame(data)[, x]
+    D <- as.list(NULL)
+    for(i in seq_along(dots)){
+        nm <- names(dots)[i]
+        v <- dots[[nm]]
+        u <- if(is.factor(v)) levels(v) else sort(unique(v[!is.na(v)]))
+        if(length(u) == 0) next
+        D[[nm]] <- factor(u, levels = u)
+    }
+    if(length(D) == 0){
+        expand.grid(NULL)
+    } else {
+        do.call("expand.grid", args = D)
+    }
+}
+
 ##' @rdname gtab-fncs
 ##' @details gtab_maker: create grouping table from a term in data
 ##' @export
 gtab_maker <- function(term, data, all = FALSE, all.first = FALSE,
-                        all.nm = NULL, rev = FALSE){
+                       all.nm = NULL, rev = FALSE){
     if(is.null(all.nm)) all.nm <- default.gtab.group.name() ## XK manually changed
-    properties(term, class = "character", length = 1, na.ok = FALSE)
+    properties(term, class = "character", na.ok = FALSE)
     properties(data, class = "data.frame")
     properties(all, class = "logical", length = 1, na.ok = FALSE)
     properties(all.first, class = "logical", length = 1, na.ok = FALSE)
     properties(all.nm, class = "character", length = 1, na.ok = FALSE)
     properties(rev, class = "logical", length = 1, na.ok = FALSE)
     inclusion(names(data), nm = "names of data", include = term)
-    y <- data[[term]]
-    properties(y, nm = paste0("the variable used ('", term, "') for making groups"),
-               class = c("character", "factor"))
-    L <- if(is.factor(y)) levels(y) else sort(unique(y[!is.na(y)]))
-    if(rev) L <- rev(L)
-    all.nm <- rename(all.nm, avoid = L)
-    n <- nrow(data)
-    R <- as.list(NULL)
-    if(all & all.first) R[[all.nm]] <- rep(TRUE, n)
-    for(i in seq_along(L)){
-        R[[L[i]]] <- !is.na(y) & y == L[i]
+    if(length(term) == 1){
+        y <- data[[term]]
+        properties(y, nm = paste0("the variable used ('", term, "') for making groups"),
+                   class = c("character", "factor"))
+        L <- if(is.factor(y)) levels(y) else sort(unique(y[!is.na(y)]))
+        if(rev) L <- rev(L)
+        all.nm <- rename(all.nm, avoid = L)
+        n <- nrow(data)
+        R <- as.list(NULL)
+        if(all & all.first) R[[all.nm]] <- rep(TRUE, n)
+        for(i in seq_along(L)){
+            R[[L[i]]] <- !is.na(y) & y == L[i]
+        }
+        if(all & !all.first) R[[all.nm]] <- rep(TRUE, n)
+    } else {
+        el <- expand.levels(term, data)
+        d_el <- as.data.frame(data)[, term]
+        R <- as.list(NULL)
+        for(i in seq_along(el[[1]])){
+            f <- rep(TRUE, nrow(d_el))
+            for(j in seq_along(d_el)){
+                f <- f & d_el[, j] == el[i, j, drop = TRUE]
+            }
+            R[[i]] <- f
+        }
+        for(i in seq_along(el)){
+            el[[i]] <- paste0(term[i], ":", el[[i]])
+        }
+        foo <- function(x, y) paste0(x, ";", y)
+        names(R) <- Reduce(foo, el)
+        test <- unlist(lapply(R, \(x) sum(x)))
+        if(length(indx <- which(test == 0)) > 0){
+            w <- paste0("rows of only FALSE created for rows: ",
+                        paste0(names(R)[indx], collapse = ", "), ".")
+            warning(w)
+        }
     }
-    if(all & !all.first) R[[all.nm]] <- rep(TRUE, n)
     as.data.frame(R, check.names = FALSE)
 }
+
+if(FALSE){
+
+    data <- data.frame(x = factor(LETTERS[c(1,2,2,1,1,2)]),
+                       y = letters[c(2,1,2,2,1,1)],
+                       z = c(0,0,1,0,1,0))
+
+    R <- gtab_maker(c("x", "y"), data = data)
+    ## term <- c("x", "y")
+    ## all = FALSE
+    ## all.first = FALSE
+    ## all.nm = NULL
+    ## rev = FALSE
+
+}
+
+## gtab_maker <- function(term, data, all = FALSE, all.first = FALSE,
+##                        all.nm = NULL, rev = FALSE){
+##     if(is.null(all.nm)) all.nm <- default.gtab.group.name() ## XK manually changed
+##     properties(term, class = "character", length = 1, na.ok = FALSE)
+##     properties(data, class = "data.frame")
+##     properties(all, class = "logical", length = 1, na.ok = FALSE)
+##     properties(all.first, class = "logical", length = 1, na.ok = FALSE)
+##     properties(all.nm, class = "character", length = 1, na.ok = FALSE)
+##     properties(rev, class = "logical", length = 1, na.ok = FALSE)
+##     inclusion(names(data), nm = "names of data", include = term)
+##     y <- data[[term]]
+##     properties(y, nm = paste0("the variable used ('", term, "') for making groups"),
+##                class = c("character", "factor"))
+##     L <- if(is.factor(y)) levels(y) else sort(unique(y[!is.na(y)]))
+##     if(rev) L <- rev(L)
+##     all.nm <- rename(all.nm, avoid = L)
+##     n <- nrow(data)
+##     R <- as.list(NULL)
+##     if(all & all.first) R[[all.nm]] <- rep(TRUE, n)
+##     for(i in seq_along(L)){
+##         R[[L[i]]] <- !is.na(y) & y == L[i]
+##     }
+##     if(all & !all.first) R[[all.nm]] <- rep(TRUE, n)
+##     as.data.frame(R, check.names = FALSE)
+## }
 
 # - #' @rdname gtab-fncs
 # - #' @details check_gtab: check a grouping table
