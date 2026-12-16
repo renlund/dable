@@ -1,0 +1,264 @@
+%\VignetteEngine{knitr::knitr}
+%\VignetteIndexEntry{weights}
+%\VignetteEncoding{UTF-8}
+\documentclass{article}
+\addtolength{\hoffset}{-1cm}
+\addtolength{\textwidth}{2cm}
+% \addtolength{\voffset}{-1.5cm}
+% \addtolength{\textheight}{3cm}
+\usepackage{amsmath}
+
+\newcommand{\sd}{\mbox{sd}}
+\newcommand{\std}{\mbox{std}}
+\newcommand{\Std}[1]{\mbox{std}^{\mbox{\footnotesize\texttt{#1}}}}
+
+\title{Half-baked notes on weighting}
+\author{Henrik Renlund}
+
+<<"setup", cache = FALSE, echo = FALSE, include = FALSE>>=
+library(knitr)
+library(dable)
+## devtools::load_all()
+opts_chunk$set(include = TRUE,
+               echo = TRUE,
+               cache = FALSE,
+               fig.height = 4,
+               fig.loc  = "htb")
+if(FALSE){
+    knitr::knit2pdf("weights.rnw", clean = TRUE)
+    shell.exec("weights.pdf")
+}
+@
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\setcounter{section}{-1}
+\section{About}
+
+This vignette will briefly discuss weighting in relation to the package
+\texttt{dable}. While it is true that all (my) vignettes are a work in progress,
+perhaps it is more true here than other places.
+
+\newpage
+
+\section{What weights are ok?}
+
+In the current iteration of \texttt{dable} (version number around 0.2 or so), if
+the \texttt{weight} argument to higher level functions (like \texttt{dable}) is
+not \texttt{NULL} it must be a character string pointing to a variable in
+\texttt{data}. The numbers there must be non-negative and if there are any
+missing value a warning will be raised.
+
+\section{What are we doing when weighting?}
+
+Often in statistics we have a sample $x_1, \ldots x_n$ from some distribution
+$X$ and we want to infer things about the properties of $X$. E.g.\ the
+\emph{sample mean} and \emph{sample variance} are unbiased estimators of $E(X)$
+and $V(X)$, respectively.
+
+When we apply weights $w_i$ to $x_i$, what are we doing?
+
+\subsection{Fixed weights}
+
+It seems to me that this is often how we regard weights, but it is seldom true\ldots
+
+\subsection{Sample-dependent weights}
+
+A common situation is having subjects sampled from some population. Each subject
+$i$, $1\leq i\leq n$, has an length $m$ vector of values $s_i = (v_{1i}, \ldots,
+v_{mi})$ describing it. The sample of subjects can also be described by the matrix
+
+\[
+S = \begin{bmatrix}
+v_{11}    & v_{12}  & \ldots  & v_{1n} \\
+v_{21}    & v_{22}  & \ldots & v_{2n} \\
+\vdots   & \vdots & \ddots & \vdots \\
+v_{m1}    & v_{m2}  & \ldots & v_{mn}
+\end{bmatrix}
+\]
+
+Often the weights are some function of $S$ and the subject index
+
+\[ w_i = f(S, i) \]
+
+It seems to me that this must influence how e.g.\ standard errors are calculated
+under weighting. Perhaps one should always bootstrap the entire process?
+
+
+\section{Different ways of weighting}
+
+\subsection{Case weights (used in the package)}\label{sec:cw}
+
+Case weights are conceptually simple, they represent a multiplication of the
+given data. Given a sample with data points $a, b$ and $c$ with weights $w_a,
+w_b$ and $w_c$, respectively, we should think of the sample as containing $w_a$
+$a$'s, $w_b$ $b$'s and $w_c$ $c$'s, i.e.\ we have a sample of size $w_a + w_b +
+w_c$.
+
+We will use the following sample and weights to illustrate:
+<<"the-data">>=
+x <- 1:3         ## sample
+w <- c(.5, 1, 2) ## weights
+@
+
+In \texttt{dable} we can get sums and number of observation with \texttt{d.sum}
+and \texttt{d.n}, respectively.
+
+<<"case-weights">>=
+d.n(x = x, weight = w)   ## == sum(w)
+d.sum(x = x, weight = w) ## == sum(w * x)
+d.sum(x, weight = w) / d.n(x, weight = w)
+d.mean(x = x, weight = w) ## ## == stats::weighted.mean(x, w)
+@
+
+%% Note; the effective sample size as proposed by Kish is
+%% $$ \frac{\sum w_i}{\sum w_i^2} = 2.333\ldots$$
+
+
+
+\subsection{Sample weights (not used in the package)}\label{sec:sw}
+
+Sampling weights are slightly more abstract, they represent an distribution on
+the observation, and as such are only relevant in relation to all other weights
+(and hence invariant under a rescaling of the weights).
+
+Given 3 data points (as before), the sample weighted sum is the sum we would
+expect when sampling with the sampling probabilities infered from the sample weights.
+If you sample a single value it has an expected value of
+\[ E = ap_a + bp_b + cp_c, \]
+%\[ E = a*\frac{w_a}{s} + b*\frac{w_b}{s} + c*\frac{v_c}{s}, \]
+\noindent where $1 = p_a + p_b + p_c$. Thus expect a sample of size 3 to have sum $3*E$.
+
+We can illustrate with rescaling our case weight sample vector to a sample weight
+
+<<"samplew-1">>=
+p <- w / sum(w)
+@
+
+Now, the expected value from the distribution defined by the values \texttt{x}
+and their probabilities \texttt{v} is
+
+<<"samplew-2">>=
+sum(x * p)
+@
+
+which is the weighted mean, both calculated with the original weights and the
+rescaled ones (which should come as no surprise, since weighted means will be
+indifferent under a rescaling of the weights)
+
+<<"samplew-3">>=
+d.mean(x, w) == d.mean(x, p)
+@
+
+Sample weights are not implemented in \texttt{dable}, but most things we are
+interested in (e.g.\ mean values) should be indifferent to this so who cares?
+
+\section{Influence on statistics}
+
+\subsection{Real variables}
+
+\subsubsection{Mean}
+
+We saw in Section \ref{sec:sw} that the mean value is the same under the two
+different sampling schemes.
+
+\subsubsection{Standard deviation}
+
+If weights are imagined to define a probability distribution, then the sample
+weighted variance equals the variance of a stochastic variable $X$ with
+probability function $p(x_i) = w_i$
+
+\begin{equation*}%\label{eq:pvar}
+  \sigma^2 = V(X) = E\left((X-E(X))^2 \right) =
+  %\sum_k \left(k - \mu\right)^2p(k) =
+  \sum_i p_i\left(x_i - \hat x_p\right)^2
+\end{equation*}
+
+where
+
+\[ \hat x_p = E(X) =  \sum_i x_ip_i. \]
+
+If the weights are considered multiples of data then the sample variance is
+
+\begin{equation}\label{eq:wvar}
+  s^2 =  \frac1{\sum_iw_i-1}\sum_i w_i(x_i-\bar x_{w})^2,
+\end{equation}
+
+\noindent where \[ \bar x_w = \frac{\sum x_iw_i}{\sum w_i} \] is the weighted mean.
+
+Note that Equation (\ref{eq:wvar}) fails exactly when $w_i$ is a probability distribution!
+
+The default ("kish") in this package is to define the (case) weighted sample variance as
+
+\[ s^2_{w} :=  \frac{n_e}{(n_e-1)\sum_iw_i}\sum_i w_i(x_i-\bar x_{w})^2  \]
+
+where
+
+\[ n_e = \frac{\sum w_i}{\sum w_i^2} \]
+
+But, you can ask for the "case" or "sample" weighted version in \texttt{d.sd}.
+
+<<>>=
+d.sd(x, w, sd.weight = "sample")
+## == sqrt( sum( w * (x - d.mean(x, w))^2 ) / sum(w) )
+d.sd(x, w, sd.weight = "case")
+## == sqrt( sum( w * (x - d.mean(x, w))^2 ) / (sum(w)-1) )
+d.sd(x, w, sd.weight = "kish")
+@
+
+
+<<eval = FALSE, echo = FALSE>>=
+
+n <- 10
+R <- data.frame(iteration = 1:n, w = numeric(n), p = numeric(n), e = numeric(n))
+for(i in 1:n){
+    N <- sample(50:500, 1)
+    xx <- rnorm(N, 10, 1)
+    ww <- rpois(N, 3) + 1
+    xx_expand <- rep(xx, ww)
+    R$w[i] <- d.sd(xx, ww)
+    R$e[i] <- sd(xx_expand)
+    vv <- ww / sum(ww)
+    R$p[i] <- sqrt( sum( vv * (xx - sum(vv * xx))^2 ) / sum(vv) )
+}
+R
+## lattice::xyplot(w + p + e ~ iteration,  data = R,
+##                 par.setting = list(superpose.symbol = list(pch = 17)),
+##                 auto.key = TRUE)
+
+@
+
+
+\subsubsection{Median}
+The sample weighted median should be the point where the corresponding
+distribution function\footnote{The cumulative sum of the infered probabilities
+  when ordered as the sample.} reaches 0.5 (or the midpoint of points where is crosses
+0.5), this will be the same as the case weighted sample median (at least for
+integer weights):
+
+<<"median-test", echo = FALSE, eval = FALSE>>=
+median_test <- function(n){
+    x <- runif(n, min = 0, max = 10)
+    w <- rpois(n, lambda = 3) + 1
+    x_expanded <- rep(x, w)
+    d.quantile(x, w = w, probs = .5) == stats::median(x_expanded)
+}
+median_test(100)
+median_test(101)
+@
+
+\subsection{Binary variables}
+
+\subsection{Proportions}
+The proportion of occurences of the reference value is the mean value of the
+variable when the reference value is considered to be 1 (and the other value 0),
+hence weighting scheme does not matter. It follows that all derivatives of
+proportions (such as risk ratios, odds, odds ratios) are also independent of the
+weighting scheme (case versus sample weighting).
+
+
+\end{document}
