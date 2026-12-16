@@ -134,11 +134,12 @@ d.mean <- function(x, weight = NULL, ...){
 attr(d.mean, "label") <- "Mean"
 
 ##' @rdname desc-real
-##' @description d.sd: (weighted) standard deviation. Note: unclear to me how what
-##'     is the most sensible definition.
+##' @description d.sd: (weighted) standard deviation. Note: unclear to me how
+##'     what is the most sensible definition, but the default method is the
+##'     approximation proposed by Leslie Kish.
 ##' @export
-d.sd <- function(x, weight = NULL, sd.weight = "compromise", ...){
-    match.arg(arg = sd.weight, choices = c("compromise", "case", "sample"))
+d.sd <- function(x, weight = NULL, sd.weight = "kish", ...){
+    match.arg(arg = sd.weight, choices = c("kish", "case", "sample"))
     if(is.null(weight)){
         stats::sd(x, na.rm = TRUE)
     } else {
@@ -148,12 +149,17 @@ d.sd <- function(x, weight = NULL, sd.weight = "compromise", ...){
         if(n < 2){
             NA_real_
         } else {
-            if(sd.weight == "case" & sum(w) == 1){
-                NA_real_
-            } else {
-                minus1 <- if(sd.weight == "case") -1 else 0
-                a <- if(sd.weight == "compromise") n / (n-1) else 1
-                sqrt( a * sum( w * (y - d.mean(y, w))^2 ) / (sum(w) + minus1) )
+            if(sd.weight == "case"){
+                if(sum(w) == 1){
+                    NA_real_
+                } else {
+                    sqrt( sum( w * (y - d.mean(y, w))^2 ) / (sum(w) - 1) )
+                }
+            } else if(sd.weight == "sample"){
+                sqrt( sum( w * (y - d.mean(y, w))^2 ) / (sum(w)) )
+            } else if(sd.weight == "kish"){
+                n_eff <- ( sum(w)^2 ) / sum(w^2)
+                sqrt( (n_eff / (n_eff - 1)) * sum( w * (y - d.mean(y, w))^2 ) / (sum(w)) )
             }
         }
     }

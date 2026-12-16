@@ -13,8 +13,7 @@
 ##'     funcionality hidden here, but that must be explained in a vignette.
 ##' @param fnc list of functions for the different parts. Currently only
 ##'     supported for a non-baseline type.
-##' @param weight a vector of weights, or the name of a term in data that
-##'     provides these
+##' @param weight the name of a term in data that should act as weights
 ##' @param ... arguments passed to functions that describes, compares and tests
 ##' @export
 dable <- function(data,

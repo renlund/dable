@@ -15,7 +15,9 @@ gtab_maker(
 )
 }
 \arguments{
-\item{term}{character; name of variable in data}
+\item{term}{character; name of a variable in data. Experimental: if a vector
+of character names is given, we try to create the corresponding gtab for
+all level combinations. If so, all arguments but 'data' is ignored.}
 
 \item{data}{a data.frame}
 

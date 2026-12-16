@@ -1,7 +1,8 @@
 ##' make a dable long
 ##'
-##' Aa dable from a gtab with many entries can become very wide, use meltable to
-##' turn it into long format. Will currently only use the desc-part of the dable.
+##' A dable from a gtab with many entries can become very wide, use meltable to
+##' turn it into long format. Will currently only use the desc-part of the
+##' dable.
 ##' @param x a dable
 ##' @return a long data set corresponding to the desc-part of the input dable
 ##' @export

@@ -54,8 +54,7 @@ funcionality hidden here, but that must be explained in a vignette.}
 \item{fnc}{list of functions for the different parts. Currently only
 supported for a non-baseline type.}
 
-\item{weight}{a vector of weights, or the name of a term in data that
-provides these}
+\item{weight}{the name of a term in data that should act as weights}
 
 \item{...}{arguments passed to functions that describes, compares and tests}
 

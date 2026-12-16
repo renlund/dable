@@ -20,7 +20,7 @@ min_max(x, ...)
 
 d.mean(x, weight = NULL, ...)
 
-d.sd(x, weight = NULL, sd.weight = "compromise", ...)
+d.sd(x, weight = NULL, sd.weight = "kish", ...)
 
 mean_sd(x, weight = NULL, ...)
 
@@ -50,8 +50,9 @@ min_max: minimum and maximum
 
 d.mean: (weighted) mean value
 
-d.sd: (weighted) standard deviation. Note: unclear to me how what
-is the most sensible definition.
+d.sd: (weighted) standard deviation. Note: unclear to me how
+what is the most sensible definition, but the default method is the
+approximation proposed by Leslie Kish.
 
 mean_sd: (weighted) mean and standard deviation
 
